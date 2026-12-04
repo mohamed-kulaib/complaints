@@ -387,7 +387,7 @@
             <h2 class="text-base font-extrabold text-slate-800">4. بيانات التواصل للمتابعة</h2>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div>
               <label for="reporter_name" class="block text-sm font-bold text-slate-700 mb-1.5">
                 اسم مقدم البلاغ <span class="text-rose-500">*</span>
@@ -401,6 +401,24 @@
                 class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
               />
               <p id="err_reporter_name" class="hidden mt-1 text-xs text-rose-600 font-semibold">اكتب اسم مقدم البلاغ.</p>
+            </div>
+
+            <div>
+              <label for="national_id" class="block text-sm font-bold text-slate-700 mb-1.5">
+                الرقم القومي (14 رقم) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="national_id"
+                name="national_id"
+                required
+                inputmode="numeric"
+                maxlength="14"
+                dir="ltr"
+                placeholder="29901012100000"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-left text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 transition"
+              />
+              <p id="err_national_id" class="hidden mt-1 text-xs text-rose-600 font-semibold">اكتب الرقم القومي من 14 رقم.</p>
             </div>
 
             <div>
@@ -528,6 +546,7 @@
       const priority = form.querySelector('input[name="priority"]:checked');
       const description = document.getElementById("description").value.trim();
       const reporterName = document.getElementById("reporter_name").value.trim();
+      const nationalId = document.getElementById("national_id").value.trim();
       const phoneRaw = document.getElementById("reporter_phone").value.trim().replace(/[\s\-()]/g, "");
 
       toggleError("err_center", !center);
@@ -550,6 +569,10 @@
 
       toggleError("err_reporter_name", !reporterName);
       if (!reporterName) valid = false;
+
+      const nidOk = /^[23][0-9]{13}$/.test(nationalId);
+      toggleError("err_national_id", !nidOk);
+      if (!nidOk) valid = false;
 
       const phoneOk = /^(01[0125][0-9]{8}|\+?[0-9]{10,15})$/.test(phoneRaw);
       toggleError("err_reporter_phone", !phoneOk);
@@ -586,6 +609,7 @@
         previous_report: document.getElementById("previous_report").value,
         prev_ticket_info: document.getElementById("prev_ticket_info").value.trim(),
         reporter_name: document.getElementById("reporter_name").value.trim(),
+        national_id: document.getElementById("national_id").value.trim(),
         reporter_phone: document.getElementById("reporter_phone").value.trim(),
         preferred_time: document.getElementById("preferred_time").value,
         contact_alt: document.getElementById("contact_alt").value.trim()
@@ -605,19 +629,27 @@
         return;
       }
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
       try {
         await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
         form.classList.add("hidden");
         successSubtext.textContent = "شكراً لتواصلك معنا. تم إدراج البلاغ في سجل المتابعة الميدانية لمكتب النائب محمد كليب وسيتم التواصل معك فور التحرك.";
         successView.classList.remove("hidden");
       } catch (err) {
-        formErrorText.textContent = "تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وحاول مرة أخرى.";
+        clearTimeout(timeoutId);
+        formErrorText.textContent = err.name === "AbortError"
+          ? "انتهت مهلة الاتصال بـ Google Apps Script. تأكد من فتح الصفحة من رابط GitHub المباشر وتعطيل أي مانع إعلانات يحجب script.google.com."
+          : "تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت أو صلاحية النشر (Anyone) في Apps Script.";
         formErrorBanner.classList.remove("hidden");
       } finally {
         submitBtn.disabled = false;
@@ -627,7 +659,7 @@
 
     resetBtn.addEventListener("click", () => {
       form.reset();
-      ["err_center", "err_area", "err_sector", "err_duration", "err_priority", "err_description", "err_reporter_name", "err_reporter_phone"]
+      ["err_center", "err_area", "err_sector", "err_duration", "err_priority", "err_description", "err_reporter_name", "err_national_id", "err_reporter_phone"]
         .forEach((id) => toggleError(id, false));
       formErrorBanner.classList.add("hidden");
       successView.classList.add("hidden");
