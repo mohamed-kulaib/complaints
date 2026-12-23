@@ -24,7 +24,7 @@ const AREAS = [
   "قرية بني يوسف - أبو النمرس",
   "عزبة القصبجي الصغرى - أبو النمرس"
 ];
-const FIELDS = ['area', 'landmark', 'sector', 'duration', 'priority', 'affected_count', 'vulnerable_impact', 'description', 'suggested_solution', 'media_url', 'field_visit_needed', 'target_authority', 'previous_report', 'prev_ticket_info', 'reporter_name', 'reporter_phone', 'preferred_time', 'contact_alt'];
+const FIELDS = ['area', 'landmark', 'sector', 'duration', 'priority', 'affected_count', 'vulnerable_impact', 'description', 'suggested_solution', 'media_url', 'field_visit_needed', 'target_authority', 'previous_report', 'prev_ticket_info', 'reporter_name', 'reporter_phone', 'whatsapp', 'preferred_time', 'contact_alt'];
 
 const $ = (id) => document.getElementById(id);
 const form = $('complaintForm');
@@ -38,6 +38,7 @@ function fillAreas() {
 form.querySelectorAll('input[name="center"]').forEach((r) => r.addEventListener('change', fillAreas));
 fillAreas();
 
+const EGYPT = /^01[0125]\d{8}$/;
 const RULES = {
   center: () => !!center(),
   area: () => $('area').value.trim().length > 1,
@@ -45,7 +46,10 @@ const RULES = {
   description: () => $('description').value.trim().length >= 10,
   media_url: () => !$('media_url').value.trim() || /^https?:\/\/\S+$/i.test($('media_url').value.trim()),
   reporter_name: () => $('reporter_name').value.trim().length > 1,
-  reporter_phone: () => /^01[0125]\d{8}$/.test(digits($('reporter_phone').value)),
+  // One number is enough: mobile or WhatsApp.
+  numbers: () => !!(digits($('reporter_phone').value) || digits($('whatsapp').value)),
+  reporter_phone: () => !$('reporter_phone').value.trim() || EGYPT.test(digits($('reporter_phone').value)),
+  whatsapp: () => !$('whatsapp').value.trim() || EGYPT.test(digits($('whatsapp').value)) || /^\+[1-9]\d{8,14}$/.test(digits($('whatsapp').value)),
   consent: () => $('consent').checked,
 };
 
@@ -65,12 +69,13 @@ function payload() {
   const data = { center: center() };
   FIELDS.forEach((k) => { data[k] = $(k).value.trim(); });
   data.reporter_phone = digits(data.reporter_phone);
+  data.whatsapp = digits(data.whatsapp);
   data.website = $('website').value;
   return data;
 }
 
 function asText() {
-  return [...form.querySelectorAll('.f')].map((f) => {
+  return [...form.querySelectorAll('.f:not(#f_numbers)')].map((f) => {
     const box = f.querySelector('input:not([type=radio]):not([type=checkbox]), select, textarea');
     const value = f.id === 'f_center' ? center() : box?.value.trim();
     const label = f.querySelector('.lb')?.firstChild.textContent.trim();
@@ -106,7 +111,7 @@ form.addEventListener('submit', async (e) => {
   if (bad.length) {
     if (bad.includes('media_url')) form.querySelector('details').open = true;
     notice(bad.length === 1 ? 'يوجد حقل واحد يحتاج مراجعة.' : 'توجد حقول تحتاج مراجعة، وهي محددة بالأحمر.');
-    ($(bad[0]) ?? form.querySelector('input[name="center"]')).focus();
+    ($(bad[0] === 'numbers' ? 'reporter_phone' : bad[0]) ?? form.querySelector('input[name="center"]')).focus();
     return;
   }
   const data = payload();
