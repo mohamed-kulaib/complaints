@@ -1,5 +1,5 @@
 // رابط Google Apps Script الذي يستقبل الشكاوى ويرد برقم الشكوى
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8vYIjcM1FmUb89mzdS2MmYYM_R2TwdRprmQtPFfNN7CsrQiIgJ-MAYfuC0fIOwicL/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxiT7aeDuNpbX7qhYZrYbYAWm9vgkCRIbJnDZG0u9sdyUjuGPnZyk1AbW8jER9gijVVlQ/exec';
 const AREAS = [
   "مدينة الحوامدية - العزبة الشرقية",
   "مدينة الحوامدية - مساكن السهران",
