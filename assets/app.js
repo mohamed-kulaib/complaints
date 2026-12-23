@@ -150,6 +150,7 @@ form.addEventListener('submit', async (e) => {
 
   if (reply?.ok === true && reply.ref) {
     $('ref').textContent = reply.ref;
+    $('trackLink').href = 'track/#' + reply.ref;
     form.hidden = true;
     $('successView').hidden = false;
     $('successView').focus();

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تابع شكواك | النائب محمد يحيى كليب</title>
+<meta name="description" content="اعرف حالة شكواك برقم الشكوى ورقم الموبايل أو الواتساب.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/cairo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body>
+<header class="bar"><div class="w">
+  <a class="id" href="https://mohamed-kulaib.github.io/"><img src="../assets/medal-parliament.webp" alt="" width="44" height="44"><span><b>النائب محمد يحيى كليب</b><small>عضو مجلس النواب</small></span></a>
+  <a class="back" href="../">الشكاوى</a>
+</div></header>
+<div class="top"><div class="w top-in">
+  <div><h1>تابع شكواك</h1>
+  <p>اكتب رقم الشكوى، ونفس رقم الموبايل أو الواتساب الذي سجلته معها.</p></div>
+  <div class="medals"><span class="medal" data-medal><img src="../assets/medal-parliament.webp" alt="" width="512" height="512" draggable="false"></span><span class="medal" data-medal><img src="../assets/medal-party.webp" alt="" width="512" height="512" draggable="false"></span></div>
+</div></div>
+<main class="w">
+<noscript><p class="msg">تحتاج هذه الصفحة إلى تشغيل JavaScript.</p></noscript>
+<form id="trackForm" novalidate>
+  <div class="two">
+    <div class="f" id="f_ref"><label class="lb" for="ref">رقم الشكوى</label><input id="ref" dir="ltr" inputmode="text" maxlength="20" autocomplete="off" placeholder="2026-0001" aria-describedby="err_ref"><p class="er" id="err_ref">اكتب الرقم كاملًا، مثل 2026-0001.</p></div>
+    <div class="f" id="f_phone"><label class="lb" for="phone">الموبايل أو الواتساب</label><input id="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" aria-describedby="err_phone"><p class="er" id="err_phone">اكتب الرقم الذي سجلته مع الشكوى.</p></div>
+  </div>
+  <div id="notice" class="msg" role="alert" hidden><p id="noticeText"></p></div>
+  <button type="submit" id="submitBtn" class="b g big">عرض الحالة</button>
+</form>
+<section id="result" class="ok track" tabindex="-1" hidden>
+  <p>شكوى رقم <b id="r_ref" dir="ltr"></b></p><h2 id="r_status"></h2><p id="r_text"></p>
+  <dl id="r_list"></dl>
+</section>
+</main>
+<footer><div class="w"><p><b>مكتب النائب محمد يحيى كليب</b>، دائرة الحوامدية وأبو النمرس</p><p><a href="https://www.facebook.com/MohamedKolieb10" target="_blank" rel="noopener">فيسبوك</a><a href="https://mohamed-kulaib.github.io/services/">دليل الخدمات</a></p></div></footer>
+<script src="../assets/track.js" defer></script>
+<script src="../assets/visit.js" defer></script>
+<script type="module" src="../assets/medals.js"></script>
+</body>
+</html>

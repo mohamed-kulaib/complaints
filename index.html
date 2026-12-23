@@ -22,6 +22,7 @@
 </div></div>
 <main class="w">
 <p class="sos"><b>هذه البوابة ليست للطوارئ.</b> الإسعاف <a href="tel:123">123</a>، النجدة <a href="tel:122">122</a>، المطافئ <a href="tel:180">180</a>.</p>
+<p class="links"><a class="b" href="track/">تابع شكوى سابقة</a></p>
 <noscript><p class="msg bad">تحتاج هذه الصفحة إلى تشغيل JavaScript لإرسال الشكوى. يمكنك مراسلة المكتب على <a href="https://www.facebook.com/MohamedKolieb10">فيسبوك</a>.</p></noscript>
 <form id="complaintForm" novalidate>
   <fieldset><legend>مكان المشكلة</legend>
@@ -67,7 +68,7 @@
       <div class="f"><label class="lb" for="preferred_time">أنسب وقت للتواصل</label><select id="preferred_time" name="preferred_time"><option value="في أي وقت">في أي وقت</option><option value="صباحاً (9 ص - 2 م)">صباحاً (9 ص - 2 م)</option><option value="عصراً (2 م - 6 م)">عصراً (2 م - 6 م)</option><option value="مساءً (6 م - 10 م)">مساءً (6 م - 10 م)</option></select></div>
       <div class="f"><label class="lb" for="contact_alt">بريد أو حساب فيسبوك <i>اختياري</i></label><input id="contact_alt" name="contact_alt" dir="ltr" maxlength="200"></div>
     </div>
-    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى، والرقم القومي للتأكد من جديتها. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google. لا تكتب أي بيانات بنكية.</p>
+    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى، والرقم القومي للتأكد من جديتها. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google، ويصل للمكتب تنبيه بالشكوى على بريده من غير الرقم القومي. لا تكتب أي بيانات بنكية.</p>
       <div class="f" id="f_consent"><label class="chk"><input type="checkbox" id="consent" aria-describedby="err_consent"><span>أوافق على استخدام بياناتي لمتابعة هذه الشكوى.</span></label><p class="er" id="err_consent">لا يمكن إرسال الشكوى بدون الموافقة.</p></div></div>
     <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
@@ -76,12 +77,13 @@
 </form>
 <section id="successView" class="ok" tabindex="-1" hidden>
   <h2>سُجّلت شكواك</h2><p>رقم الشكوى</p><p class="ref" id="ref" dir="ltr"></p>
-  <p>احتفظ بهذا الرقم واذكره عند التواصل مع المكتب.</p>
-  <div class="acts"><button type="button" class="b g" id="copyRef">نسخ الرقم</button><button type="button" class="b n" id="resetBtn">تسجيل شكوى أخرى</button></div>
+  <p>احتفظ بهذا الرقم. ستتابع به حالة شكواك، مع نفس رقم الهاتف.</p>
+  <div class="acts"><button type="button" class="b g" id="copyRef">نسخ الرقم</button><a class="b n" id="trackLink" href="track/">تابع شكواك</a><button type="button" class="b" id="resetBtn">تسجيل شكوى أخرى</button></div>
 </section>
 </main>
 <footer><div class="w"><p><b>مكتب النائب محمد يحيى كليب</b>، دائرة الحوامدية وأبو النمرس</p><p><a href="https://www.facebook.com/MohamedKolieb10" target="_blank" rel="noopener">فيسبوك</a><a href="https://mohamed-kulaib.github.io/services/">دليل الخدمات</a></p></div></footer>
 <script src="assets/app.js" defer></script>
+<script src="assets/visit.js" defer></script>
 <script type="module" src="assets/medals.js"></script>
 </body>
 </html>
