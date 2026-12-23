@@ -55,6 +55,7 @@
   </fieldset>
   <fieldset><legend>كيف نتواصل معك؟</legend>
     <div class="f" id="f_reporter_name"><label class="lb" for="reporter_name">الاسم</label><input id="reporter_name" name="reporter_name" maxlength="120" autocomplete="name" aria-describedby="err_reporter_name"><p class="er" id="err_reporter_name">اكتب اسمك.</p></div>
+    <div class="f" id="f_national_id"><label class="lb" for="national_id">الرقم القومي</label><input id="national_id" name="national_id" inputmode="numeric" dir="ltr" maxlength="20" autocomplete="off" aria-describedby="hint_national_id err_national_id"><p class="hint" id="hint_national_id">14 رقمًا من البطاقة. نطلبه للتأكد من جدية الشكوى.</p><p class="er" id="err_national_id">الرقم القومي غير صحيح. راجع الـ 14 رقمًا من البطاقة.</p></div>
     <div class="f" id="f_numbers" role="group" aria-describedby="hint_numbers err_numbers">
       <div class="two">
         <div class="f" id="f_reporter_phone"><label class="lb" for="reporter_phone">رقم الموبايل</label><input id="reporter_phone" name="reporter_phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" aria-describedby="err_reporter_phone"><p class="er" id="err_reporter_phone">اكتب رقم موبايل مصري من 11 رقمًا يبدأ بـ 01.</p></div>
@@ -66,7 +67,7 @@
       <div class="f"><label class="lb" for="preferred_time">أنسب وقت للتواصل</label><select id="preferred_time" name="preferred_time"><option value="في أي وقت">في أي وقت</option><option value="صباحاً (9 ص - 2 م)">صباحاً (9 ص - 2 م)</option><option value="عصراً (2 م - 6 م)">عصراً (2 م - 6 م)</option><option value="مساءً (6 م - 10 م)">مساءً (6 م - 10 م)</option></select></div>
       <div class="f"><label class="lb" for="contact_alt">بريد أو حساب فيسبوك <i>اختياري</i></label><input id="contact_alt" name="contact_alt" dir="ltr" maxlength="200"></div>
     </div>
-    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google. لا تكتب الرقم القومي أو أي بيانات بنكية.</p>
+    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى، والرقم القومي للتأكد من جديتها. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google. لا تكتب أي بيانات بنكية.</p>
       <div class="f" id="f_consent"><label class="chk"><input type="checkbox" id="consent" aria-describedby="err_consent"><span>أوافق على استخدام بياناتي لمتابعة هذه الشكوى.</span></label><p class="er" id="err_consent">لا يمكن إرسال الشكوى بدون الموافقة.</p></div></div>
     <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
