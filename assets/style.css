@@ -42,3 +42,5 @@ footer{background:#0b1c3a;color:#cdd6e8;padding:28px 0}footer .w{display:flex;fl
 .chart .due{gap:0}.chart .due li{grid-template-columns:auto 1fr auto;padding:12px 0;border-top:1px solid var(--line)}.late{font-weight:700}
 @media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}.board{padding:24px 18px}.chart .due li{grid-template-columns:auto 1fr}.chart .due li :last-child{grid-column:1/-1;font-size:15.5px}.track dl{grid-template-columns:1fr;gap:0}.track dd{margin-bottom:12px}}
 @media(min-width:641px){.four-up{grid-template-columns:repeat(4,1fr)}}
+
+.places{display:grid;gap:8px;margin:4px 0 8px}.places p{margin:6px 0 2px;font-weight:700}.place{font:inherit;font-size:.9rem;margin:3px;padding:8px 14px;min-height:42px;border-radius:999px;border:1px solid #9aa6c2;background:transparent;color:inherit;cursor:pointer}.place[aria-pressed=true]{background:linear-gradient(#f3dc9a,#d6a645);border-color:#8a6620;color:#0b1c3a;font-weight:700}.geo .b{width:100%}

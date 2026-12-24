@@ -35,6 +35,9 @@
       <div class="f" id="f_area"><label class="lb" for="area">القرية أو الحي</label><input id="area" name="area" maxlength="120" list="areas" autocomplete="off" aria-describedby="err_area"><datalist id="areas"></datalist><p class="er" id="err_area">اكتب اسم القرية أو الحي.</p></div>
       <div class="f"><label class="lb" for="landmark">الشارع أو أقرب علامة <i>اختياري</i></label><input id="landmark" name="landmark" maxlength="200"></div>
     </div>
+    <div id="places" class="places"></div>
+    <p class="hint">مش لاقي منطقتك؟ اكتب اسمها في خانة «القرية أو الحي».</p>
+    <div class="f geo"><button type="button" class="b" id="geoBtn">📍 أنا في مكان المشكلة، خد مكاني الآن</button><p class="hint" id="geoText" role="status"></p><button type="button" class="place" id="geoClear" hidden>إلغاء الموقع</button></div>
   </fieldset>
   <fieldset><legend>المشكلة</legend>
     <div class="f" id="f_sector"><label class="lb" for="sector">نوع المشكلة</label><select id="sector" name="sector" aria-describedby="err_sector"><option value="">اختر نوع المشكلة</option><option value="صرف صحي ومياه">الصرف الصحي ومياه الشرب</option><option value="مخابز وأفران وتموين">المخابز والأفران والتموين</option><option value="تأمين صحي ومستشفيات">التأمين الصحي والمستشفيات والوحدات الصحية</option><option value="إنترنت وتليفون أرضي">مشكلات الإنترنت والتليفون الأرضي</option><option value="غاز طبيعي ورصف طرق">الغاز الطبيعي والرصف ورد الشيء لأصله</option><option value="نظافة وإشغالات">الوحدات المحلية (النظافة والإشغالات)</option><option value="أحوزة عمرانية">الأحوزة العمرانية والتراخيص</option><option value="تعليم ومدارس">التعليم والمدارس</option><option value="مشكلات عامة أخرى">مشكلات عامة أخرى</option></select><p class="er" id="err_sector">اختر نوع المشكلة.</p></div>
@@ -68,7 +71,7 @@
       <div class="f"><label class="lb" for="preferred_time">أنسب وقت للتواصل</label><select id="preferred_time" name="preferred_time"><option value="في أي وقت">في أي وقت</option><option value="صباحاً (9 ص - 2 م)">صباحاً (9 ص - 2 م)</option><option value="عصراً (2 م - 6 م)">عصراً (2 م - 6 م)</option><option value="مساءً (6 م - 10 م)">مساءً (6 م - 10 م)</option></select></div>
       <div class="f"><label class="lb" for="contact_alt">بريد أو حساب فيسبوك <i>اختياري</i></label><input id="contact_alt" name="contact_alt" dir="ltr" maxlength="200"></div>
     </div>
-    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى، والرقم القومي للتأكد من جديتها. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google، ويصل للمكتب تنبيه بالشكوى على بريده من غير الرقم القومي. لا تكتب أي بيانات بنكية.</p>
+    <div class="priv"><h2>خصوصية بياناتك</h2><p>نطلب الاسم ورقم الموبايل أو الواتساب ليتواصل معك المكتب بشأن هذه الشكوى، والرقم القومي للتأكد من جديتها. تُسجَّل البيانات في جدول متابعة خاص بالمكتب على خدمات Google، ويصل للمكتب تنبيه بالشكوى على بريده من غير الرقم القومي. لو ضغطت «خد مكاني» يُحفظ موقعك مع الشكوى لتحديد مكان المشكلة فقط. لا تكتب أي بيانات بنكية.</p>
       <div class="f" id="f_consent"><label class="chk"><input type="checkbox" id="consent" aria-describedby="err_consent"><span>أوافق على استخدام بياناتي لمتابعة هذه الشكوى.</span></label><p class="er" id="err_consent">لا يمكن إرسال الشكوى بدون الموافقة.</p></div></div>
     <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
