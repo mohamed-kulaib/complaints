@@ -36,7 +36,7 @@ $('trackForm').addEventListener('submit', async (e) => {
   button.textContent = 'جارٍ البحث…';
   let r = null;
   try {
-    const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'track', ref, phone }), signal: AbortSignal.timeout(30000) });
+    const res = await fetch(SCRIPT_URL, { method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'track', ref, phone }), signal: AbortSignal.timeout(30000) });
     r = await res.json();
   } catch { /* handled below */ }
   button.disabled = false;
