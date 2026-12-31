@@ -16,3 +16,11 @@ assert.match(app,/window\.turnstile\?\.reset\(\)/);
 assert.ok(app.indexOf('if (!challenge') < app.indexOf('const res = await fetch('));
 assert.doesNotMatch(app,/TURNSTILE_SECRET|siteverify/);
 console.log('Challenge contract passed; no real submission.');
+
+const statsPage=fs.readFileSync('stats/index.html','utf8');
+const statsClient=fs.readFileSync('assets/stats.js','utf8');
+assert.match(statsPage,/id="secure-complaints"[^>]*href="https:\/\/kulaib-office-security-preview\.kulaib-office-giza\.workers\.dev\/admin\/complaints\.html"/);
+assert.doesNotMatch(statsPage,/https:\/\/script\.google\.com/);
+assert.doesNotMatch(statsClient,/fetch\(|SCRIPT_URL|sendBeacon/);
+assert.match(statsClient,/history\.replaceState/);
+console.log('Legacy board cutover contract passed; no production requests.');
