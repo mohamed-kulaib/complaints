@@ -26,7 +26,7 @@ function bars(title, data, limit) {
   if (!code) return say('افتح اللوحة من الرابط الكامل الذي أرسله لك المكتب.');
   let r = null;
   try {
-    const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats', code }), signal: AbortSignal.timeout(30000) });
+    const res = await fetch(SCRIPT_URL, { method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'stats', code }), signal: AbortSignal.timeout(30000) });
     r = await res.json();
   } catch { /* handled below */ }
   if (r?.error === 'denied') return say('الرابط غير صحيح. اطلب الرابط الكامل من المكتب.');

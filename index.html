@@ -2,13 +2,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوابة شكاوى ومطالب الأهالي | النائب محمد يحيى كليب</title>
 <meta name="description" content="سجّل مشكلة خدمية أو مطلبًا عامًا في الحوامدية أو أبو النمرس، واحصل على رقم متابعة.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/cairo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<script>try{var t=localStorage.getItem('theme');if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="assets/theme-security.js"></script>
 </head>
 <body>
 <header class="bar"><div class="w">
@@ -76,7 +78,9 @@
     <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   </fieldset>
   <div id="notice" class="msg" role="alert" hidden><p id="noticeText"></p><div id="noticeActs" class="acts" hidden><button type="button" class="b" id="copyText">نسخ نص الشكوى</button><a class="b" href="https://www.facebook.com/MohamedKolieb10" target="_blank" rel="noopener">إرسالها عبر فيسبوك</a></div></div>
-  <button type="submit" id="submitBtn" class="b g big"><span id="submitBtnText">إرسال الشكوى</span></button>
+  <div class="hint">تحقّق أمني لحماية قاعدة بيانات المكتب من التسجيلات الآلية.</div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHKWB1FyknwGwts-" data-action="complaint_submit" data-language="ar" data-size="flexible" data-refresh-expired="auto"></div>
+<button type="submit" id="submitBtn" class="b g big"><span id="submitBtnText">إرسال الشكوى</span></button>
 </form>
 <section id="successView" class="ok" tabindex="-1" hidden>
   <h2>سُجّلت شكواك</h2><p>رقم الشكوى</p><p class="ref" id="ref" dir="ltr"></p>
@@ -85,6 +89,7 @@
 </section>
 </main>
 <footer><div class="w"><p><b>مكتب النائب محمد يحيى كليب</b>، دائرة الحوامدية وأبو النمرس</p><p><a href="https://www.facebook.com/MohamedKolieb10" target="_blank" rel="noopener">فيسبوك</a><a href="https://mohamed-kulaib.github.io/services/">دليل الخدمات</a></p></div></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/visit.js" defer></script>
 <script type="module" src="assets/medals.js"></script>
