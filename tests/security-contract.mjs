@@ -24,3 +24,13 @@ assert.doesNotMatch(statsPage,/https:\/\/script\.google\.com/);
 assert.doesNotMatch(statsClient,/fetch\(|SCRIPT_URL|sendBeacon/);
 assert.match(statsClient,/history\.replaceState/);
 console.log('Legacy board cutover contract passed; no production requests.');
+
+
+// Security regression: the optional external link matches the HTTPS-only UI.
+const linkRule = app.split('\n').find(line=>line.trim().startsWith('media_url:'));
+const linkPattern = linkRule.match(/\/\^.*?\/i/)[0];
+const linkRegex = new RegExp(linkPattern.slice(1,-2),'i');
+assert.equal(linkRegex.test('https://example.test/path'),true);
+assert.equal(linkRegex.test('http://example.test/path'),false);
+assert.equal(linkRegex.test('javascript:alert(1)'),false);
+console.log('HTTPS-only link contract passed.');

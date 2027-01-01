@@ -87,7 +87,7 @@ const RULES = {
   area: () => $('area').value.trim().length > 1,
   sector: () => !!$('sector').value,
   description: () => $('description').value.trim().length >= 10,
-  media_url: () => !$('media_url').value.trim() || /^https?:\/\/\S+$/i.test($('media_url').value.trim()),
+  media_url: () => !$('media_url').value.trim() || /^https:\/\/\S+$/i.test($('media_url').value.trim()),
   reporter_name: () => $('reporter_name').value.trim().length > 1,
   national_id: () => validNid(plain($('national_id').value)),
   // One number is enough: mobile or WhatsApp.
