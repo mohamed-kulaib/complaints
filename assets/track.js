@@ -11,7 +11,9 @@ const TEXT = {
 const ERRORS = {
   notfound: 'لا توجد شكوى بهذا الرقم مع هذا الهاتف. راجع الرقمين.',
   invalid: 'راجع رقم الشكوى ورقم الهاتف.',
-  limit: 'محاولات كثيرة على هذا الرقم. حاول بعد ساعة.',
+  limit: 'محاولات كثيرة. انتظر قليلًا وحاول مرة أخرى.',
+  challenge: 'أكمل التحقق الأمني ثم حاول مرة أخرى.',
+  busy: 'الخدمة مشغولة مؤقتًا. حاول بعد قليل.',
 };
 const date = (s) => (/^\d{4}-\d\d-\d\d$/.test(s) ? new Date(s + 'T12:00').toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
 function notice(t) { $('noticeText').textContent = t; $('notice').hidden = !t; }
@@ -31,14 +33,17 @@ $('trackForm').addEventListener('submit', async (e) => {
     if (!ok) bad.push(id);
   });
   if (bad.length) { $(bad[0]).focus(); return; }
+  const challenge = window.turnstile?.getResponse();
+  if (typeof challenge !== 'string' || !challenge || challenge.length > 2048) { notice(ERRORS.challenge); return; }
   const button = $('submitBtn');
   button.disabled = true;
   button.textContent = 'جارٍ البحث…';
   let r = null;
   try {
-    const res = await fetch(SCRIPT_URL, { method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'track', ref, phone }), signal: AbortSignal.timeout(30000) });
+    const res = await fetch(SCRIPT_URL, { method: 'POST', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'track', ref, phone, turnstile_token: challenge }), signal: AbortSignal.timeout(30000) });
     r = await res.json();
   } catch { /* handled below */ }
+  finally { try { window.turnstile?.reset(); } catch {} }
   button.disabled = false;
   button.textContent = 'عرض الحالة';
   if (!r?.ok || !r.status) { notice(ERRORS[r?.error] ?? 'تعذّر الوصول للنظام الآن. تأكد من الإنترنت وحاول مرة أخرى.'); return; }
