@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://challenges.cloudflare.com; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تابع شكواك | النائب محمد يحيى كليب</title>
@@ -30,6 +30,8 @@
     <div class="f" id="f_phone"><label class="lb" for="phone">الموبايل أو الواتساب</label><input id="phone" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="tel" aria-describedby="err_phone"><p class="er" id="err_phone">اكتب الرقم الذي سجلته مع الشكوى.</p></div>
   </div>
   <div id="notice" class="msg" role="alert" hidden><p id="noticeText"></p></div>
+  <p>تحقق أمني لحماية خصوصية الشكاوى.</p>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAHKWB1FyknwGwts-" data-action="complaint_track" data-language="ar" data-size="flexible" data-refresh-expired="auto"></div>
   <button type="submit" id="submitBtn" class="b g big">عرض الحالة</button>
 </form>
 <section id="result" class="ok track" tabindex="-1" hidden>
@@ -38,6 +40,7 @@
 </section>
 </main>
 <footer><div class="w"><p><b>مكتب النائب محمد يحيى كليب</b>، دائرة الحوامدية وأبو النمرس</p><p><a href="https://www.facebook.com/MohamedKolieb10" target="_blank" rel="noopener">فيسبوك</a><a href="https://mohamed-kulaib.github.io/services/">دليل الخدمات</a></p></div></footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="../assets/track.js" defer></script>
 <script src="../assets/visit.js" defer></script>
 <script type="module" src="../assets/medals.js"></script>

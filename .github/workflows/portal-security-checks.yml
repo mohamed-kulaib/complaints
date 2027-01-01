@@ -3,7 +3,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: ['security/v2-staging-20261230']
+    branches: [main, 'security/**']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
-      - run: node tests/security-contract.mjs && node tests/backend-guard.cjs
+      - run: node tests/security-contract.mjs && node tests/backend-guard.cjs && node tests/tracking-guard.cjs && node tests/tracking-client.cjs
       - name: Install browser test dependencies (no credentials)
         run: |
           npm install --prefix "$RUNNER_TEMP/office-portal-tests" --no-save playwright@1.62.1
